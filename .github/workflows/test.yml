@@ -15,3 +15,24 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: pytest -v
+
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest-cov
+      - run: pytest --cov=. --cov-report=xml
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=sonarcloud-demos
+            -Dsonar.projectKey=sonarcloud-demos_sonar-gitar-demo-suresh
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.qualitygate.wait=true
