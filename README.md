@@ -8,7 +8,7 @@ Three pre-staged branches keep each application change small, so every diff is s
 
 ### Fork the repository
 
-1. On the https://github.com/sonar-samples/gitar-workshop page, click **Fork**.
+1. On the https://github.com/sonar-gitar-workshop/workshop-template page, click **Fork**.
 2. Leave **Copy the `main` branch only** unchecked so the workshop branches come along with their shared history.
 3. Create the fork.
 
