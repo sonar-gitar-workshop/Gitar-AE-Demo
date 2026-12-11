@@ -28,7 +28,7 @@ Three pre-staged branches keep each application change small, so every diff is s
 1. In your fork's **Settings > General**, scroll to **Pull Requests** and enable **Allow auto-merge**.
 2. Under **Settings > Rules > Rulesets**, create an active branch ruleset that targets `main`, requires pull requests, requires one approval, and requires the `test` status check to pass before merging.
 
-### Confirm Gitar settings
+### Confirm Gitar settings (Set by your Instructor for org)
 
 In Gitar, confirm that auto-approve is enabled for your repository. Auto-apply and auto-merge should both be off because Part 4 enables them for a single PR.
 
